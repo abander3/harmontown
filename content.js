@@ -22,7 +22,7 @@ const PANTRY_CONTENT = {
       id: 'news-story',
       title: 'Pantry news story',
       source: 'News coverage',
-      date: null,
+      date: '2026-11', // Month confirmed; exact day was not supplied.
       description: 'A news story about Harmontown Food Pantry.',
       type: 'file',
       src: 'news-story.mp4', // Upload beside index.html; no assets subfolder needed.

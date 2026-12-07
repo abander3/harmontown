@@ -23,3 +23,11 @@
 @media(max-width:1000px){.giving-grid{grid-template-columns:1fr 1fr}.givebutter-card{grid-column:1/-1}.givebutter-card>.small{max-width:600px}.video-gallery{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr)}}
 @media(max-width:760px){.banner-title.brand-with-logo{flex-direction:column;gap:20px;padding:30px 0 26px}.logo-surface{width:145px;height:145px;flex-basis:145px}.banner-name{text-align:center;font-size:clamp(2.4rem,9vw,3.5rem)}.nav-links .nav-donate{flex-basis:100%}.gallery-heading{flex-direction:column;gap:12px}.sort-control{width:100%}.sort-control .small{margin-bottom:0}.video-gallery{grid-template-columns:1fr}.gallery-player{aspect-ratio:auto;min-height:320px}.gallery-player iframe,.gallery-player video{height:100%}.gallery-details{padding:22px}.gallery-placeholder{padding:22px}.gallery-list{max-height:310px}.giving-grid{grid-template-columns:1fr}.givebutter-card{grid-column:auto}.giving-card{padding:26px}.payment-tag{font-size:1.05rem!important}.giving-card h2{font-size:2.1rem}.donation-intro{padding-bottom:25px}.group-announcements{padding:18px}.donation-questions{padding-top:45px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* Cleanup: centered service area and aligned donation actions. */
+.hero-bottom{justify-content:center;text-align:center;align-items:center}
+.payment-actions{margin-top:auto;width:100%;display:grid;grid-template-rows:minmax(56px,auto) minmax(66px,auto) 24px}
+.payment-actions .payment-button{margin:0;min-height:56px}
+.payment-actions .copy-tag{margin:0 auto;align-self:center}
+.giving-card .payment-actions .givebutter-help{margin:0;font-size:.85rem!important;text-align:center;align-self:center;line-height:1.5}
+.payment-actions .copy-status{margin:0;min-height:24px}

@@ -1,6 +1,5 @@
 /* Shared settings for all three pages. Only public configuration belongs here. */
 const SITE = {
-  preview: true,
   email: 'harmontownfoodpantry@yahoo.com',
   donationUrl: '',
   nextDistribution: '', // Confirmed YYYY-MM-DD only.
@@ -10,8 +9,6 @@ const SITE = {
 
 const $ = selector => document.querySelector(selector);
 const validHttps = value => { try { return new URL(value).protocol === 'https:'; } catch { return false; } };
-$('#year').textContent = new Date().getFullYear();
-$('#preview-bar').hidden = !SITE.preview;
 document.querySelectorAll('[data-email]').forEach(a => { a.href = 'mailto:' + SITE.email; if (a.textContent.includes('@')) a.textContent = SITE.email; });
 if ($('#distribution-date') && /^\d{4}-\d{2}-\d{2}$/.test(SITE.nextDistribution)) {
   const date = new Date(SITE.nextDistribution + 'T12:00:00');

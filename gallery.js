@@ -30,7 +30,6 @@
         feed.append(article);
       }
       $('#announcements-state').textContent = 'Selected updates';
-      $('#announcements-note').textContent = 'These updates are added by the website editor. Check the Facebook group for the newest announcements.';
     }
   }
   const gallery = $('#video-gallery');
@@ -72,10 +71,9 @@
     $('#gallery-title').textContent = video.title;
     $('#gallery-meta').textContent = video.source + ' · ' + dateLabel(video.date);
     $('#gallery-description').textContent = video.description || '';
-    $('#gallery-external').replaceChildren();
     if (video.type === 'facebook' && https(video.url)) {
       const placeholder = el('div','gallery-placeholder');
-      placeholder.append(el('span','gallery-play','▶'),el('h3','','Watch this Facebook video'),el('p','','Load the embedded player, or open the original video on Facebook.'));
+      placeholder.append(el('span','gallery-play','▶'),el('h3','','Watch this Facebook video'),el('p','','Load the embedded player to watch the video.'));
       const load = el('button','button','Load video'); load.type='button';
       load.addEventListener('click',()=>{
         const iframe=el('iframe',''); iframe.title=video.title;
@@ -84,7 +82,6 @@
         iframe.referrerPolicy='strict-origin-when-cross-origin'; player.replaceChildren(iframe);
       });
       placeholder.append(load); player.append(placeholder);
-      $('#gallery-external').append(externalLink('Open original on Facebook',video.url));
     } else if (video.type === 'file' && (safePath(video.src) || https(video.src))) {
       const media=el('video',''); media.controls=true;media.playsInline=true;media.preload='metadata';media.src=video.src;
       if (safePath(video.poster) || https(video.poster)) media.poster=video.poster;
@@ -93,10 +90,9 @@
       }
       media.append(document.createTextNode('Your browser cannot play this video.'));
       media.addEventListener('error',()=>{
-        $('#gallery-description').textContent='This browser could not play this file. Try an MP4 encoded with H.264 video and AAC audio, or use the download link.';
+        $('#gallery-description').textContent='This browser could not play this file. Please try another browser or contact the pantry.';
       });
       player.append(media);
-      const download=el('a','text-link','Open video file');download.href=video.src;download.target='_blank';download.rel='noopener noreferrer';$('#gallery-external').append(download);
     } else {
       const placeholder=el('div','gallery-placeholder');
       placeholder.append(el('span','gallery-play','▶'),el('h3','','News video coming soon'),el('p','','This gallery is ready for the news story. Its video file has not been uploaded yet.'));player.append(placeholder);
@@ -107,6 +103,6 @@
   for (const [selector,offset] of [['#gallery-prev',-1],['#gallery-next',1]]) $(selector).addEventListener('click',()=>{
     const order=sorted(),i=order.findIndex(v=>v.id===selectedId),next=order[i+offset];if(next)select(next.id);
   });
-  if (videos.length) select(selectedId);
+  if (videos.length) select(sorted()[0].id);
   else {player.textContent='Videos will appear here when added.';renderList();}
 })();
