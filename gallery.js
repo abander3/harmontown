@@ -4,8 +4,8 @@
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; };
   const https = value => { try { return new URL(value).protocol === 'https:'; } catch { return false; } };
   const safePath = value => value && !/^[a-z][a-z\d+.-]*:/i.test(value) && !value.startsWith('//');
-  const dateValue = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '') ? Date.parse(value + 'T12:00:00Z') : NaN;
-  const dateLabel = value => Number.isFinite(dateValue(value)) ? new Date(dateValue(value)).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric', timeZone:'UTC'}) : 'Undated';
+  const dateValue = value => /^\d{4}-\d{2}(?:-\d{2})?$/.test(value || '') ? Date.parse(value + (value.length === 7 ? '-01' : '') + 'T12:00:00Z') : NaN;
+  const dateLabel = value => Number.isFinite(dateValue(value)) ? new Date(dateValue(value)).toLocaleDateString('en-US', {month:'long', ...(value.length === 10 ? {day:'numeric'} : {}), year:'numeric', timeZone:'UTC'}) : 'Undated';
   const externalLink = (text, url, className = 'text-link') => { const a = el('a', className, text); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
   const feed = $('#group-announcements');
   if (feed) {
@@ -37,7 +37,6 @@
   if (!gallery) return;
   let videos = PANTRY_CONTENT.videos.map((video, index) => ({...video, index}));
   let selectedId = videos[0]?.id;
-  let temporaryUrl = '';
   const player = $('#gallery-player'), list = $('#gallery-list');
   function sorted() {
     const direction = $('#gallery-sort').value === 'oldest' ? 1 : -1;
@@ -86,7 +85,7 @@
       });
       placeholder.append(load); player.append(placeholder);
       $('#gallery-external').append(externalLink('Open original on Facebook',video.url));
-    } else if (video.type === 'file' && (safePath(video.src) || https(video.src) || video.src === temporaryUrl && temporaryUrl)) {
+    } else if (video.type === 'file' && (safePath(video.src) || https(video.src))) {
       const media=el('video',''); media.controls=true;media.playsInline=true;media.preload='metadata';media.src=video.src;
       if (safePath(video.poster) || https(video.poster)) media.poster=video.poster;
       if (safePath(video.captions) || https(video.captions)) {
@@ -108,17 +107,6 @@
   for (const [selector,offset] of [['#gallery-prev',-1],['#gallery-next',1]]) $(selector).addEventListener('click',()=>{
     const order=sorted(),i=order.findIndex(v=>v.id===selectedId),next=order[i+offset];if(next)select(next.id);
   });
-  const preview=$('#local-video-preview');
-  preview.hidden = !SITE.preview;
-  $('#local-video-file').addEventListener('change',e=>{
-    const file=e.target.files[0];if(!file)return;
-    if(temporaryUrl) URL.revokeObjectURL(temporaryUrl);
-    temporaryUrl=URL.createObjectURL(file);
-    const news=videos.find(v=>v.id==='news-story');
-    if(news){news.src=temporaryUrl;news.description='Local preview: '+file.name+'. This file stays on this device and is not published.';select(news.id);}
-    $('#local-preview-status').textContent='Previewing '+file.name+' on this device only. Upload the video and update content.js to publish it.';
-  });
-  window.addEventListener('pagehide',()=>{if(temporaryUrl) URL.revokeObjectURL(temporaryUrl);});
   if (videos.length) select(selectedId);
   else {player.textContent='Videos will appear here when added.';renderList();}
 })();

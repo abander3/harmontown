@@ -1,5 +1,5 @@
 /* Edit this file to update announcements and the video gallery.
-   Use real publication dates as YYYY-MM-DD; null means the date is unknown.
+   Use real publication dates as YYYY-MM-DD or YYYY-MM; null means unknown.
    Keep private keys/passwords out of this public file. See SETUP.md. */
 const PANTRY_CONTENT = {
   facebookGroupUrl: 'https://www.facebook.com/groups/860601545775673/',
@@ -13,7 +13,7 @@ const PANTRY_CONTENT = {
       id: 'facebook-community-video',
       title: 'Community food assistance',
       source: 'Facebook · OXMS1',
-      date: null,
+      date: '2026-05', // Month confirmed; exact day was not supplied.
       description: 'A video selected by Harmontown Food Pantry leadership.',
       type: 'facebook',
       url: 'https://www.facebook.com/OXMS1/videos/2239867703421602/'
