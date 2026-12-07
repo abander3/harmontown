@@ -17,6 +17,7 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.motion-ready .reveal.waiting{opacity:1;transform:none}}
   
 /* VERSION 2 — green base, centered title, larger navigation. */
+/* Shared green palette retained for version 3. */
 .page-title{font-size:clamp(2.35rem,4vw,3.7rem);margin-bottom:24px}
 :root{--cream:#f5f1e6;--paper:#fffaf0;--ink:#f6f2e7;--muted:#dde4d6;--green:#365347;--green-dark:#223d31;--sage:#dce4d3;--line:#ffffff35;--sand:#ece3d2;--clay:#dcc49b}
 body{background:#365347;font-size:18px;line-height:1.75;color:var(--ink)}

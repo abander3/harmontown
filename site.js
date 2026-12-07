@@ -3,10 +3,6 @@ const SITE = {
   preview: true,
   email: 'harmontownfoodpantry@yahoo.com',
   donationUrl: '',
-  facebookPageUrl: '',
-  facebookPageFeedEnabled: false,
-  videoUrl: 'https://www.facebook.com/OXMS1/videos/2239867703421602/',
-  videoEmbedEnabled: false,
   nextDistribution: '', // Confirmed YYYY-MM-DD only.
   distributionTime: '',
   contactEndpoint: '' // Configured HTTPS form-service endpoint; never private credentials.
@@ -17,51 +13,6 @@ const validHttps = value => { try { return new URL(value).protocol === 'https:';
 $('#year').textContent = new Date().getFullYear();
 $('#preview-bar').hidden = !SITE.preview;
 document.querySelectorAll('[data-email]').forEach(a => { a.href = 'mailto:' + SITE.email; if (a.textContent.includes('@')) a.textContent = SITE.email; });
-$('[data-donation-email]').href = 'mailto:' + SITE.email + '?subject=Supporting%20Harmontown%20Food%20Pantry';
-
-const donationDialog = $('#donate-dialog');
-document.querySelectorAll('[data-donate]').forEach(button => button.addEventListener('click', () => {
-  if (validHttps(SITE.donationUrl)) { window.location.assign(SITE.donationUrl); return; }
-  if (typeof donationDialog.showModal === 'function') donationDialog.showModal();
-  else window.location.assign('mailto:' + SITE.email + '?subject=Supporting%20the%20pantry');
-}));
-$('#close-dialog').addEventListener('click', () => donationDialog.close());
-donationDialog.addEventListener('click', e => {
-  if (e.target !== donationDialog) return;
-  const r = donationDialog.getBoundingClientRect();
-  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) donationDialog.close();
-});
-if (validHttps(SITE.donationUrl) && $('.donate-side > p')) $('.donate-side > p').textContent = 'Donations processed through Givebutter';
-
-function makeFrame(src, title) {
-  const frame = document.createElement('iframe');
-  frame.src = src; frame.title = title; frame.loading = 'lazy';
-  frame.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
-  frame.allowFullscreen = true; frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  return frame;
-}
-
-const announcementsLink = $('#facebook-announcements-link');
-if (announcementsLink && validHttps(SITE.facebookPageUrl)) {
-  announcementsLink.href = SITE.facebookPageUrl; announcementsLink.target = '_blank';
-  announcementsLink.rel = 'noopener noreferrer'; announcementsLink.textContent = 'View announcements on Facebook ↗';
-}
-if ($('#facebook-feed-slot') && SITE.facebookPageFeedEnabled && validHttps(SITE.facebookPageUrl)) {
-  const frame = makeFrame('https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(SITE.facebookPageUrl) + '&tabs=timeline&width=340&height=440&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false', 'Harmontown Food Pantry Facebook announcements');
-  frame.style.cssText = 'width:100%;height:440px;border:0;display:block';
-  $('#facebook-feed-slot').prepend(frame);
-  $('#facebook-feed-slot .placeholder-symbol').remove(); $('#facebook-feed-slot h3').remove();
-  $('#facebook-feed-slot p').textContent = 'If updates do not load here, open announcements directly on Facebook.';
-  $('#update-badge').textContent = 'Facebook';
-}
-if ($('#video-slot')) {
-  if (validHttps(SITE.videoUrl)) { $('#video-play-link').href = SITE.videoUrl; $('#video-text-link').href = SITE.videoUrl; }
-  if (SITE.videoEmbedEnabled && validHttps(SITE.videoUrl)) {
-    $('#video-slot').replaceChildren(makeFrame('https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(SITE.videoUrl) + '&show_text=false&width=560', 'Community food assistance video selected by Harmontown Food Pantry'));
-    $('.caption').replaceChildren(document.createTextNode('If the video does not load, '));
-    const link = document.createElement('a'); link.href = SITE.videoUrl; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'watch on Facebook ↗'; $('.caption').append(link);
-  }
-}
 if ($('#distribution-date') && /^\d{4}-\d{2}-\d{2}$/.test(SITE.nextDistribution)) {
   const date = new Date(SITE.nextDistribution + 'T12:00:00');
   if (!Number.isNaN(date.valueOf()) && date.toLocaleDateString('en-CA') === SITE.nextDistribution) {
@@ -116,3 +67,18 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add('waiting'); observer.observe(el); });
   document.documentElement.classList.add('motion-ready');
 }
+
+const givebutterLink = document.querySelector('#givebutter-campaign-link');
+if (givebutterLink && validHttps(SITE.donationUrl)) {
+  givebutterLink.href = SITE.donationUrl; givebutterLink.textContent = 'Donate through Givebutter';
+  givebutterLink.target = '_blank'; givebutterLink.rel = 'noopener noreferrer';
+  document.querySelector('#givebutter-status').textContent = 'Donations processed through the pantry’s Givebutter campaign.';
+}
+document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+  const status = document.getElementById(button.dataset.status);
+  try {
+    if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(button.dataset.copy);
+    status.textContent = 'Copied ' + button.dataset.copy;
+  } catch { status.textContent = 'Select and copy the displayed tag: ' + button.dataset.copy; }
+}));

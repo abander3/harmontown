@@ -1,0 +1,33 @@
+/* Edit this file to update announcements and the video gallery.
+   Use real publication dates as YYYY-MM-DD; null means the date is unknown.
+   Keep private keys/passwords out of this public file. See SETUP.md. */
+const PANTRY_CONTENT = {
+  facebookGroupUrl: 'https://www.facebook.com/groups/860601545775673/',
+  // This is a MANUALLY maintained list, not an automatically synchronized Group feed.
+  // Example item (replace with a real announcement before enabling):
+  // { title: 'Distribution announcement', date: 'YYYY-MM-DD', text: 'Confirmed details', url: 'https://www.facebook.com/groups/.../posts/.../' }
+  // Optional facebookPostUrl: a public, individually embeddable Facebook post URL.
+  announcements: [],
+  videos: [
+    {
+      id: 'facebook-community-video',
+      title: 'Community food assistance',
+      source: 'Facebook · OXMS1',
+      date: null,
+      description: 'A video selected by Harmontown Food Pantry leadership.',
+      type: 'facebook',
+      url: 'https://www.facebook.com/OXMS1/videos/2239867703421602/'
+    },
+    {
+      id: 'news-story',
+      title: 'Pantry news story',
+      source: 'News coverage',
+      date: null,
+      description: 'The news video will be available here once its file is added.',
+      type: 'file',
+      src: '', // After uploading: 'assets/videos/news-story.mp4'
+      poster: '', // Optional image path.
+      captions: '' // Optional WebVTT file path, e.g. 'assets/videos/news-story.en.vtt'.
+    }
+  ]
+};
