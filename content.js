@@ -23,9 +23,9 @@ const PANTRY_CONTENT = {
       title: 'Pantry news story',
       source: 'News coverage',
       date: null,
-      description: 'The news video will be available here once its file is added.',
+      description: 'A news story about Harmontown Food Pantry.',
       type: 'file',
-      src: '', // After uploading: 'assets/videos/news-story.mp4'
+      src: 'news-story.mp4', // Upload beside index.html; no assets subfolder needed.
       poster: '', // Optional image path.
       captions: '' // Optional WebVTT file path, e.g. 'assets/videos/news-story.en.vtt'.
     }
