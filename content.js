@@ -1,6 +1,6 @@
 /* Edit this file to update announcements and the video gallery.
    Use real publication dates as YYYY-MM-DD or YYYY-MM; null means unknown.
-   Keep private keys/passwords out of this public file. See SETUP.md. */
+   Keep private keys/passwords out of this public file.  */
 const PANTRY_CONTENT = {
   facebookGroupUrl: 'https://www.facebook.com/groups/860601545775673/',
   // This is a MANUALLY maintained list, not an automatically synchronized Group feed.
@@ -25,7 +25,7 @@ const PANTRY_CONTENT = {
       date: '2026-11', // Month confirmed; exact day was not supplied.
       description: 'A news story about Harmontown Food Pantry.',
       type: 'file',
-      src: 'news-story.mp4', // Upload beside index.html; no assets subfolder needed.
+      src: 'assets/news-story.mp4', // Upload inside the assets folder.
       poster: '', // Optional image path.
       captions: '' // Optional WebVTT file path, e.g. 'assets/videos/news-story.en.vtt'.
     }
