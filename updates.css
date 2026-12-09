@@ -153,3 +153,14 @@ footer a,.footer-inner .brand-name{color:#fbf7ff}
  .hero h1{font-size:clamp(2.8rem,10vw,4rem)}
  .update-heading{flex-wrap:wrap;gap:10px}
 }
+
+/* About page: separate history, growth, mission and future plans. */
+.about-story-section{margin-top:28px}
+.about-copy .about-story-section h2,.about-copy .about-growth h2,.about-copy .about-future h2{font:650 .85rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-purple);margin:0 0 12px;text-wrap:initial}
+.about-copy .about-story-section p,.about-copy .about-growth p,.about-copy .about-future p{font-size:1.02rem;line-height:1.85;margin-bottom:16px}
+.about-copy .about-story-section p:last-child,.about-copy .about-growth p,.about-copy .about-future p{margin-bottom:0}
+.about-growth{margin:28px 0;padding:24px 26px;background:var(--lavender-soft);border:1px solid var(--line);border-left:4px solid var(--brand-purple);border-radius:0 14px 14px 0}
+.about-growth strong{color:var(--brand-purple-dark);font-weight:700}
+.about-copy .donor-note{color:var(--brand-purple);padding-top:2px}
+.about-future{margin-top:30px;padding-top:25px;border-top:1px solid var(--line)}
+@media(max-width:760px){.about-growth{padding:22px}.about-copy .about-story-section p,.about-copy .about-growth p,.about-copy .about-future p{font-size:1rem}}
