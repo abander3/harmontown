@@ -31,3 +31,125 @@
 .payment-actions .copy-tag{margin:0 auto;align-self:center}
 .giving-card .payment-actions .givebutter-help{margin:0;font-size:.85rem!important;text-align:center;align-self:center;line-height:1.5}
 .payment-actions .copy-status{margin:0;min-height:24px}
+
+/* Graphic palette: warm taupe, ivory, lavender and deep purple.
+   These shared tokens control the new theme on every page. */
+:root{
+ --brand-purple:#594477;--brand-purple-dark:#413252;--lavender:#e7e2ef;
+ --lavender-soft:#f0edf5;--taupe:#806958;--taupe-dark:#655144;
+ --cream:#f4f0eb;--paper:#fffdf9;--ink:#403944;--muted:#655e69;
+ --green:var(--brand-purple);--green-dark:var(--brand-purple-dark);
+ --sage:var(--lavender);--line:#d5cbdc;--sand:#ece4dc;--clay:#9b7350;
+}
+body{background:var(--cream);color:var(--ink)}
+a{color:var(--brand-purple)}
+.site-header{background:var(--taupe);color:#fffdf9;border-color:#ffffff40}
+.banner-title,.banner-name{color:#fffdf9}
+.logo-surface{box-shadow:0 0 0 7px #ffffff1a}
+.nav-links>a{color:#fffdf9;border-color:#ffffff70}
+.nav-links>a:hover,.nav-links>a[aria-current]{background:var(--lavender);color:var(--brand-purple-dark)}
+.nav-links .nav-donate{background:#eee5d9;border-color:#eee5d9;color:#4c382b}
+.nav-links .nav-donate:hover{background:#fff5e7}
+.nav-links .nav-donate[aria-current]{outline-color:#fff5e7}
+.button{background:var(--brand-purple);border-color:var(--brand-purple);color:#fffdf9}
+.button:hover{background:var(--brand-purple-dark);border-color:var(--brand-purple-dark)}
+.button.secondary,.button.secondary-dark{background:transparent;border-color:#8b799d;color:var(--brand-purple)}
+.button.secondary:hover,.button.secondary-dark:hover{background:var(--lavender);border-color:var(--brand-purple)}
+.button.light{background:#f5ebe0;color:#45332a;border-color:#f5ebe0}
+.button.light:hover{background:#fff8ef;border-color:#fff8ef}
+.hero{background:linear-gradient(125deg,#f0e8de 0%,#f4f0eb 65%,#ebe5f0 100%)}
+.hero h1{color:var(--brand-purple-dark)}
+.hero .eyebrow,.hero-bottom{color:#62536b}
+.hero-bottom{border-color:#cbbfd1}
+.art-frame{box-shadow:15px 15px 0 #d8c9bb}
+.art-frame.hero-photo-frame{background:#e8ddd2}
+.distribution{background:var(--lavender);color:var(--ink);--muted:#655b70;--line:#c8bbd4}
+.distribution .eyebrow,.distribution h2,.distribution a{color:var(--brand-purple-dark)}
+.distribution .button{background:var(--brand-purple);border-color:var(--brand-purple);color:#fff}
+.distribution .button:hover{background:var(--brand-purple-dark)}
+.update-panel{background:var(--paper);border-color:#c9bdd3}
+.group-announcements{background:#f3eff7;border-color:#d6ccdf;scrollbar-color:#9986b0 #eee8f3}
+.announcement,.location{border-color:#c8bbd4}
+.announcement-date{color:#675c71}
+.distribution-schedule{background:var(--brand-purple);color:#fff;padding:23px 26px;border-radius:14px;margin:28px 0 22px;box-shadow:0 5px 0 #59447712}
+.distribution-schedule p{margin:0}
+.schedule-label{font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;font-weight:650;color:#eee6f5}
+.schedule-day{font:400 clamp(2rem,3vw,2.8rem)/1.15 Georgia,serif;margin-top:12px!important}
+.schedule-day span{display:block;font:400 1rem/1.5 system-ui,sans-serif;letter-spacing:0;margin-top:5px;color:#eee6f5}
+.schedule-time{font-size:1.35rem;font-weight:650;margin-top:14px!important}
+.distribution-details{margin:0;display:grid;gap:14px}
+.distribution-details>div{padding-bottom:14px;border-bottom:1px solid #c8bbd4}
+.distribution-details dt{font-weight:700;font-size:.95rem;color:var(--brand-purple-dark)}
+.distribution-details dd{margin:3px 0 0;font-size:1rem;line-height:1.6}
+.expansion-note{font-size:.92rem;line-height:1.7;margin:22px 0 0;color:#63586d}
+.expansion-note strong{display:block;font-size:.82rem;letter-spacing:.04em;color:var(--brand-purple-dark);margin-bottom:4px}
+.impact-intro{max-width:720px}
+.impact-grid{grid-template-columns:repeat(4,minmax(0,1fr));border-color:var(--line)}
+.stat{padding:30px 24px;border-color:var(--line)}
+.stat strong{color:var(--brand-purple);font-size:clamp(3.2rem,5vw,4.4rem)}
+.stat h3{font-size:1rem;line-height:1.4}
+.stat p{color:var(--muted);font-size:.92rem;line-height:1.65}
+.impact-foot{color:var(--muted)}
+.story{background:#ebe5df;color:var(--ink);--muted:#655e69;--line:#cfc3d5}
+.story .eyebrow{color:var(--brand-purple)}
+.gallery-feature{background:var(--paper);border-color:#cec2d8}
+.gallery-player{background:var(--brand-purple-dark);color:#fff}
+.gallery-placeholder h3{color:#fff}
+.gallery-placeholder p{color:#eee6f5}.gallery-play{color:#ecd4b9}
+.gallery-meta{color:#6d5f79}.gallery-details a{color:var(--brand-purple)}
+.gallery-playlist{background:#f1ecf6;border-color:#cec2d8;color:var(--ink)}
+.gallery-item{background:var(--paper);border-color:#d5cbdc;color:var(--ink)}
+.gallery-item:hover{background:#e8e0f1}
+.gallery-item[aria-pressed=true]{background:var(--brand-purple);border-color:var(--brand-purple);color:#fff}
+.gallery-item-icon{background:#e1d7ec;color:var(--brand-purple-dark)}
+.sort-control select{border-color:#ac9bbd;background-color:var(--paper);color:var(--brand-purple-dark)}
+.about-grid{grid-template-columns:1.2fr 1fr;align-items:start;gap:60px}
+.about-copy{max-width:none}.about-copy h1{color:var(--brand-purple-dark)}
+.about-copy p{color:var(--ink)}
+.pantry-history{font-size:1.05rem;line-height:1.9;margin-bottom:0}
+.team{background:var(--lavender);color:var(--brand-purple-dark);--muted:#65576f;--line:#c8bbd4}
+.person span{color:#65576f}
+.help-card{background:var(--paper);border-color:#d6cadc;color:var(--ink);--muted:#655e69}
+.help-card h3{color:var(--brand-purple-dark)}
+.help-card a,.help-card .text-link{color:var(--brand-purple)}
+.help-icon{color:#9b7350}
+.donate-band{background:var(--taupe);color:#fffdf9;border-color:#ffffff26}
+.donate-band p{color:#fff2e6}
+.contact-detail{border-color:var(--line)}
+.contact-detail span{color:#6b587d}
+.contact-form{background:var(--paper);color:var(--ink);border-color:#d5cbdc;--muted:#655e69;--line:#d5cbdc}
+.contact-form .button{background:var(--brand-purple);color:#fff}
+.contact-form .button:hover{background:var(--brand-purple-dark)}
+.field input,.field textarea{border-color:#bdb0c8;background:#fff;color:var(--ink)}
+#form-status{color:var(--brand-purple)}
+.faq summary{color:var(--brand-purple)}.faq details{border-color:var(--line)}
+.faq details p{color:var(--muted)}
+footer{background:#493b57;color:#fbf7ff;--muted:#e3d8ed}
+footer a,.footer-inner .brand-name{color:#fbf7ff}
+.footer-bottom{border-color:#ffffff30}
+.donation-intro>div>p:last-child,.payment-check{color:var(--muted)}
+.giving-card{background:var(--paper);color:var(--ink);border-color:#d5cbdc;--muted:#655e69}
+.payment-type,.qr-caption{color:#655e69}.copy-tag{color:var(--brand-purple)}
+.qr-link{border-color:#d5cbdc}
+/* Preserve recognisable provider colors and the orange Givebutter button. */
+.venmo-button{background:#1764b0;border-color:#1764b0;color:#fff}.venmo-button:hover{background:#104c89;border-color:#104c89}
+.cashapp-button{background:#287a38;border-color:#287a38;color:#fff}.cashapp-button:hover{background:#1d5d2a;border-color:#1d5d2a}
+#givebutter-form-slot.payment-actions{width:100%;margin-top:auto}
+#givebutter-form-slot .givebutter-button{display:flex;width:100%;justify-content:center;background:#f5bd80;color:#3b2b1d;border:1px solid #f5bd80;text-align:center}
+#givebutter-form-slot .givebutter-button:hover{background:#efab60;border-color:#efab60}
+.giving-card .payment-actions .givebutter-help{color:#655e69}
+.givebutter-help a{color:var(--brand-purple)}
+:focus-visible,.contact-form :focus-visible,.team :focus-visible,.help-card :focus-visible,.distribution :focus-visible,.story :focus-visible,.giving-card :focus-visible{outline-color:#78558a}
+.site-header :focus-visible,footer :focus-visible,.donate-band :focus-visible{outline-color:#fff4df}
+@media(max-width:1000px){.about-grid{gap:35px}}
+@media(min-width:761px) and (max-width:1000px){.impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.stat:nth-child(3){padding-left:0}}
+@media(max-width:760px){
+ .about-grid{grid-template-columns:1fr;gap:35px}
+ .impact-grid{grid-template-columns:1fr}
+ .stat,.stat:first-child{padding:25px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .stat:last-child{border-bottom:0}.stat strong{font-size:3.6rem}
+ .distribution-schedule{padding:22px}.schedule-day{font-size:2.3rem}
+ .pantry-history{font-size:1rem;line-height:1.85}
+ .hero h1{font-size:clamp(2.8rem,10vw,4rem)}
+ .update-heading{flex-wrap:wrap;gap:10px}
+}
