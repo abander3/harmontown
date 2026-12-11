@@ -1,0 +1,232 @@
+# Only the content fields listed below are exposed in the editor.
+settings:
+  content:
+    merge: true
+  config: false
+content:
+- name: team
+  label: Team & titles
+  type: file
+  path: data/team.json
+  format: json
+  operations: false
+  fields:
+  - name: heading
+    label: Team heading
+    type: string
+    required: true
+  - name: members
+    label: Team members
+    type: object
+    required: true
+    list: true
+    fields:
+    - name: name
+      label: Name
+      type: string
+      required: true
+    - name: title
+      label: Position / title
+      type: string
+      required: true
+    description: Keep the existing order, or drag entries to rearrange them.
+- name: contact
+  label: Contact information
+  type: file
+  path: data/contact.json
+  format: json
+  operations: false
+  fields:
+  - name: pageTitle
+    label: Page heading
+    type: string
+    required: true
+  - name: intro
+    label: Opening description
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: email
+    label: Pantry email address
+    type: string
+    required: true
+  - name: phone
+    label: Pantry phone number
+    type: string
+    required: true
+    description: Use a 10-digit US phone number, for example 901-461-4204.
+  - name: street
+    label: Street address
+    type: string
+    required: true
+  - name: locality
+    label: City, state and ZIP code
+    type: string
+    required: true
+- name: distribution
+  label: Distribution schedule
+  type: file
+  path: data/distribution.json
+  format: json
+  operations: false
+  fields:
+  - name: heading
+    label: Section heading
+    type: string
+    required: true
+  - name: label
+    label: Schedule label
+    type: string
+    required: true
+  - name: day
+    label: Distribution day
+    type: string
+    required: true
+  - name: frequency
+    label: How often
+    type: string
+    required: true
+  - name: hours
+    label: Distribution hours
+    type: string
+    required: true
+  - name: residencyHeading
+    label: Service area heading
+    type: string
+    required: true
+  - name: residency
+    label: Who can receive food
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: incomeHeading
+    label: Income heading
+    type: string
+    required: true
+  - name: income
+    label: Income requirements
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+- name: about
+  label: About the pantry
+  type: file
+  path: data/about.json
+  format: json
+  operations: false
+  fields:
+  - name: pageTitle
+    label: Page heading
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: beginningsHeading
+    label: History section heading
+    type: string
+    required: true
+  - name: beginnings
+    label: How the pantry began
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: growthHeading
+    label: Growth section heading
+    type: string
+    required: true
+  - name: growth
+    label: Growth and statistics
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: missionHeading
+    label: Mission section heading
+    type: string
+    required: true
+  - name: barriers
+    label: Why food assistance is needed
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: mission
+    label: The pantry mission
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: support
+    label: Donor support statement
+    type: string
+    required: true
+  - name: futureHeading
+    label: Future plans heading
+    type: string
+    required: true
+  - name: future
+    label: Future plans description
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+- name: home
+  label: Home page & statistics
+  type: file
+  path: data/home.json
+  format: json
+  operations: false
+  fields:
+  - name: pageTitle
+    label: Home page heading
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: intro
+    label: Opening description
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: serviceArea
+    label: Service area caption
+    type: string
+    required: true
+  - name: impactTitle
+    label: Community impact heading
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: impactIntro
+    label: Community impact description
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: statistics
+    label: Statistics cards
+    type: object
+    required: true
+    list: true
+    fields:
+    - name: value
+      label: Number or percentage
+      type: string
+      required: true
+    - name: title
+      label: Card heading
+      type: string
+      required: true
+    - name: description
+      label: Short description
+      type: text
+      required: true
+    description: Keep the existing order, or drag entries to rearrange them.
+  - name: statisticsNote
+    label: Statistics note
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: donationSummary
+    label: Donation summary on Home and About
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.
+  - name: donationIntro
+    label: Opening description on Donate
+    type: text
+    required: true
+    description: Use a blank line between paragraphs. Headings can use a new line.

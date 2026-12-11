@@ -1,0 +1,32 @@
+{
+  "pageTitle": "Food assistance\nfor Harmontown.",
+  "intro": "Harmontown Food Pantry serves approximately 100 families and 350 people. The pantry runs entirely on donations.",
+  "serviceArea": "Serving the Harmontown and Lafayette County Community",
+  "impactTitle": "100 families.\nApproximately 350 people.",
+  "impactIntro": "100% donor-supported. Providing food directly to local individuals and families since November 2023.",
+  "statistics": [
+    {
+      "value": "100",
+      "title": "Families supported",
+      "description": "Local households connected with food assistance."
+    },
+    {
+      "value": "350",
+      "title": "Neighbors reached",
+      "description": "Approximately 350 people across those families."
+    },
+    {
+      "value": "83%",
+      "title": "Income below $20,000",
+      "description": "Annual income, as reported in the pantry’s community statistics."
+    },
+    {
+      "value": "55%",
+      "title": "Have disabilities",
+      "description": "As reported in the pantry’s community statistics."
+    }
+  ],
+  "statisticsNote": "Figures provided by pantry leadership. Family and individual counts are approximate.",
+  "donationSummary": "Your donation helps support approximately 100 local families.",
+  "donationIntro": "Your support helps provide food assistance to approximately 100 families and 350 people in the Harmontown community."
+}
